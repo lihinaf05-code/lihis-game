@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לומדים כפל וחילוק</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#1e1b4b;--yel:#fde047;--green:#22c55e;--red:#ef4444;--gray:#9ca3af;--col:#7c3aed;--bg:#c4e9ff}
+html,body{margin:0;min-height:100%}
+body{font-family:'Rubik','Arial',sans-serif;color:var(--ink);background:var(--bg);transition:background .3s;user-select:none}
+#app{max-width:860px;margin:0 auto;padding:12px 14px 70px;position:relative}
+button{font-family:inherit;cursor:pointer;border:0}
+.btn{display:inline-block;color:#fff;font-weight:800;font-size:20px;padding:12px 26px;border-radius:24px;
+  box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .08s,filter .15s;background:var(--col)}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.yel{background:var(--yel);color:var(--ink)}
+.btn.grn{background:var(--green)}
+.btn.sm{font-size:16px;padding:8px 18px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.hero{border-radius:30px;padding:22px 10px 16px;text-align:center;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#6d28d9,#ec4899 70%,#f97316);box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.hero h1{margin:0 0 12px;font-size:clamp(30px,8vw,52px);font-weight:800;font-family:'Comic Sans MS','Rubik',sans-serif;text-shadow:3px 3px 0 #4c1d95}
+.hero h1 span:nth-child(2){color:#fde047}.hero h1 span:nth-child(3){color:#67e8f9}
+.hero .deco{position:absolute;font-size:30px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(8deg)}}
+.pill{display:inline-block;background:#fff;color:var(--ink);font-weight:800;font-size:19px;padding:8px 22px;border-radius:22px}
+h2.c{text-align:center;font-size:22px;margin:14px 0 6px}
+.card{display:flex;align-items:center;gap:14px;width:100%;text-align:right;color:#fff;border-radius:28px;padding:16px 20px;
+  background:var(--c);box-shadow:0 7px 0 rgba(0,0,0,.25);margin:10px 0;transition:transform .1s,filter .15s}
+.card:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.card:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.card .em{font-size:42px;line-height:1}
+.card b{display:block;font-size:22px}
+.card small{display:block;font-size:14px;opacity:.9;margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.bar{display:flex;align-items:center;gap:12px;margin:2px 0 6px;flex-wrap:wrap}
+.bar .t{font-size:clamp(20px,5vw,28px);font-weight:800;color:var(--dk)}
+.bar .sp{flex:1}
+.stars{font-weight:800;font-size:20px}
+.panel{background:#fff;border:5px solid var(--col);border-radius:24px;padding:10px 16px;margin:14px 0}
+.step{display:flex;gap:14px;align-items:center;padding:9px 0;font-size:clamp(17px,4.2vw,21px)}
+.step i{flex:none;width:42px;height:42px;border-radius:50%;background:var(--col);color:#fff;font-style:normal;font-weight:800;
+  font-size:22px;display:flex;align-items:center;justify-content:center}
+.info{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin:6px 4px;gap:8px;flex-wrap:wrap}
+.qcard{background:var(--col);border-radius:28px;padding:12px 14px 18px;text-align:center;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.2);margin:8px 0}
+.timer{font-size:19px;font-weight:800;color:var(--yel);height:28px}
+.q{font-size:clamp(38px,11vw,62px);font-weight:800;direction:ltr;margin:4px 0 10px}
+.inp{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.inp input{font:700 32px 'Rubik',sans-serif;width:150px;text-align:center;border:0;border-radius:18px;padding:8px;direction:ltr;color:var(--ink)}
+.opt{min-width:120px;font-size:30px;padding:14px 10px;direction:ltr}
+.fb{min-height:86px;text-align:center;font-weight:800;font-size:clamp(17px,4.4vw,22px);margin:10px 0;white-space:pre-line}
+.end{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.track{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0;padding:0 4px;direction:ltr}
+.slot{width:10%;text-align:center;position:relative;height:84px}
+.slot .dot{position:absolute;bottom:6px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:3px solid var(--col)}
+.slot .ic{position:absolute;bottom:26px;left:0;right:0;font-size:clamp(24px,6vw,36px);line-height:1}
+.dist{text-align:center;font-weight:800;font-size:15px}
+.share{background:rgba(255,255,255,.55);border-radius:22px;padding:8px;margin:4px 0}
+.share .t{text-align:center;font-weight:800;margin-bottom:6px}
+.candies{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:8px}
+.candy{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
+.kids{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.kid{background:#fff;border:3px solid var(--col);border-radius:16px;padding:6px 4px;width:104px;min-height:92px;text-align:center}
+.kid .q2{font-size:26px;font-weight:800;color:var(--col)}
+.kid .cs{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:4px}
+.kid .candy{width:15px;height:15px}
+.mute{position:fixed;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 4px 0 rgba(0,0,0,.2);z-index:5}
+.p{position:fixed;pointer-events:none;z-index:9;animation:pop 1s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--dx),var(--dy)) rotate(180deg);opacity:0}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<button class="mute" id="mute" title="צליל">🔊</button>
+<script>
+"use strict";
+/* ---------- נתונים ---------- */
+const SEC={
+  mul:{title:"✖️ משחקי כפל",color:"#2563eb",bg:"#d3ecff",dk:"#1d4ed8"},
+  div:{title:"➗ משחקי חילוק",color:"#7c3aed",bg:"#e6d9ff",dk:"#5b21b6"},
+  mix:{title:"🌈 מיקס כפל וחילוק",color:"#ea580c",bg:"#ffdcec",dk:"#9a3412"}
+};
+const COLORS=["#ef4444","#3b82f6","#22c55e","#f59e0b","#a855f7","#ec4899"];
+const PRAISE=["כל הכבוד! 🌟","מעולה! 🎉","אלוף על! 🏆","יופי! 👏","וואו! 🚀","פצצה! 💥"];
+const TRACK=10,START=3,GOAL=9;
+function M(sec,op,emoji,name,desc,color,howto,extra){
+  return Object.assign({sec,op,emoji,name,desc,color,howto,lives:3,qtime:10,input:"entry",kind:"normal",lo:1,hi:10,rounds:10},extra||{});
+}
+const TIMED={lives:null,total:60,rounds:null,qtime:null};
+const MODES={
+ m_classic:M("mul","mul","✖️","כפל קלאסי","מקלידים את התשובה","#2563eb",[
+  "יופיע תרגיל כפל, למשל 6 × 7.","מקלידים את התשובה בתיבה הלבנה ולוחצים Enter, או על הכפתור הירוק.",
+  "יש לכם 3 לבבות ❤️. כל טעות לוקחת לב אחד.","פותרים 10 תרגילים כדי לנצח. ככל שעונים מהר יותר מקבלים יותר נקודות!"]),
+ m_choice:M("mul","mul","🎯","בחירה מהירה","בוחרים מבין 4 תשובות","#0891b2",[
+  "יופיע תרגיל כפל וארבע תשובות צבעוניות.","לוחצים על התשובה הנכונה.","יש לכם 3 לבבות ❤️ ו-8 שניות לכל תרגיל.","פותרים 10 תרגילים כדי לנצח!"],{input:"choice",qtime:8}),
+ m_missing:M("mul","mul","🕵️","המספר החסר","מוצאים את המספר שנעלם","#0d9488",[
+  "יופיע תרגיל שחסר בו מספר, למשל 6 × ? = 42.","צריך למצוא את המספר שמסתתר מאחורי סימן השאלה.","טיפ: בודקים את התשובה בכפל!","יש 3 לבבות ❤️ ו-10 תרגילים."],{kind:"missing",qtime:12}),
+ m_timed:M("mul","mul","⚡","מרוץ נגד השעון","60 שניות, כמה שיותר!","#e11d48",[
+  "יש לכם 60 שניות בדיוק.","פותרים כמה שיותר תרגילי כפל.","כל תשובה נכונה היא כוכב ⭐. טעות לוקחת 3 שניות מהשעון.","נסו לשבור את השיא שלכם!"],TIMED),
+ m_adv:M("mul","mul","🏝️","הרפתקת הג'ונגל","בורחים מהאריה אל האוצר","#16a34a",[
+  "אתם רצים בג'ונגל, והאריה 🦁 רודף אחריכם!","בכל תרגיל בוחרים תשובה. תשובה נכונה היא צעד קדימה 🏃.","טעות או זמן שנגמר מקרבים את האריה אליכם.","תגיעו לאוצר 💎 לפני שהאריה תופס אתכם!"],
+  {input:"choice",qtime:12,lives:null,rounds:null,adv:["🏃","🦁","💎"]}),
+ d_classic:M("div","div","➗","חילוק קלאסי","מקלידים את התשובה","#7c3aed",[
+  "יופיע תרגיל חילוק, למשל 42 ÷ 6.","חילוק הוא ההפך מכפל: כמה פעמים 6 נכנס ב-42? כי 6 × 7 = 42.","מקלידים את התשובה ולוחצים Enter, או על הכפתור הירוק.","יש 3 לבבות ❤️ ו-10 תרגילים. בהצלחה!"],{qtime:12}),
+ d_share:M("div","div","🍬","חלוקת הממתקים","מחלקים סוכריות לילדים","#db2777",[
+  "יש ערימת סוכריות וכמה ילדים 🧒.","מחלקים את הסוכריות שווה בשווה, כך שלכל ילד יהיה אותו מספר.","בוחרים כמה סוכריות יקבל כל ילד.","אחרי כל תשובה רואים את החלוקה על המסך!"],{input:"choice",qtime:15,share:true,hi:6}),
+ d_missing:M("div","div","🕵️","המספר החסר בחילוק","מוצאים במה מחלקים","#0f766e",[
+  "יופיע תרגיל חילוק שחסר בו מספר, למשל 24 ÷ ? = 6.","צריך למצוא את המספר שחסר: במה מחלקים?","טיפ: חילוק וכפל הם חברים! אם 24 ÷ 4 = 6 אז 4 × 6 = 24.","יש 3 לבבות ❤️ ו-10 תרגילים."],{kind:"missing",qtime:15}),
+ d_timed:M("div","div","⚡","מרוץ חילוק","60 שניות, כמה שיותר!","#dc2626",[
+  "יש לכם 60 שניות בדיוק.","פותרים כמה שיותר תרגילי חילוק.","כל תשובה נכונה היא כוכב ⭐. טעות לוקחת 3 שניות מהשעון.","נסו לשבור את השיא שלכם!"],TIMED),
+ d_adv:M("div","div","🐉","הרפתקת הדרקון","בורחים מהדרקון אל הטירה","#d97706",[
+  "אתם בורחים מדרקון 🐉 אל הטירה 🏰!","בכל תרגיל חילוק בוחרים תשובה. תשובה נכונה היא צעד קדימה 🏃.","טעות או זמן שנגמר מקרבים את הדרקון אליכם.","תגיעו לטירה לפני שהדרקון תופס אתכם!"],
+  {input:"choice",qtime:15,lives:null,rounds:null,adv:["🏃","🐉","🏰"]}),
+ x_classic:M("mix","mix","🌈","מיקס קלאסי","כפל וחילוק בערבוביה","#ea580c",[
+  "יופיעו תרגילי כפל וחילוק בערבוביה.","תסתכלו טוב על הסימן: × הוא כפל, ÷ הוא חילוק.","מקלידים את התשובה ולוחצים Enter.","יש 3 לבבות ❤️ ו-10 תרגילים."],{qtime:12}),
+ x_timed:M("mix","mix","🔥","מיקס נגד השעון","האתגר הגדול ביותר","#be123c",[
+  "יש לכם 60 שניות בדיוק.","תרגילי כפל וחילוק מתחלפים. שימו לב לסימן!","כל תשובה נכונה היא כוכב ⭐. טעות לוקחת 3 שניות.","האם תשברו את השיא?"],TIMED)
+};
+
+/* ---------- כלי עזר ---------- */
+const $=s=>document.querySelector(s), app=$("#app");
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function choicesFor(ans,a,b){
+  let pool=[];
+  if(a!=null)pool=[(a+1)*b,(a-1)*b,a*(b+1),a*(b-1)];
+  [-10,-5,-3,-2,-1,1,2,3,5,10].forEach(k=>pool.push(ans+k));
+  shuffle(pool);
+  const o=[ans];
+  for(const v of pool){if(v>0&&!o.includes(v))o.push(v);if(o.length===4)break}
+  return shuffle(o);
+}
+function h(html){const d=document.createElement("div");d.innerHTML=html.trim();return d.firstChild}
+
+/* ---------- צלילים ---------- */
+const Sound={muted:false,ctx:null,
+  SPECS:{click:[[660,.05]],step:[[600,.06],[820,.1]],ok:[[523,.1],[659,.1],[784,.1],[1047,.2]],
+    no:[[260,.15],[200,.25]],lose:[[392,.18],[330,.18],[262,.35]],
+    win:[[523,.12],[659,.12],[784,.12],[1047,.12],[784,.12],[1047,.12],[1319,.3]]},
+  play(name){
+    if(this.muted)return;
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
+      this.ctx=this.ctx||new AC(); if(this.ctx.state==="suspended")this.ctx.resume();
+      let t=this.ctx.currentTime;
+      for(const [f,d] of this.SPECS[name]){
+        const o=this.ctx.createOscillator(),g=this.ctx.createGain();
+        o.type="triangle";o.frequency.value=f;
+        g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
+        o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+d);t+=d;
+      }
+    }catch(e){}
+  }};
+$("#mute").onclick=()=>{Sound.muted=!Sound.muted;$("#mute").textContent=Sound.muted?"🔇":"🔊";Sound.play("click")};
+
+/* ---------- שמירה ---------- */
+const KEY="mult_div_web_v1";
+const Progress={stars:0,best:{},
+  load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");
+    this.stars=Number.isInteger(d.stars)&&d.stars>=0?d.stars:0;
+    if(d.best&&typeof d.best==="object"){for(const k in d.best){if(Number.isInteger(d.best[k])&&d.best[k]>=0)this.best[k]=d.best[k]}}}catch(e){}},
+  save(){try{localStorage.setItem(KEY,JSON.stringify({stars:this.stars,best:this.best}))}catch(e){}},
+  add(n){this.stars+=n;this.save()},
+  setBest(k,s){if(s>(this.best[k]||0)){this.best[k]=s;this.save();return true}return false}};
+Progress.load();
+
+/* ---------- ניהול מסכים ---------- */
+let cur=null;
+function show(fn,...args){
+  const me={alive:true};cur=me;
+  document.querySelectorAll(".p").forEach(e=>e.remove());
+  app.innerHTML="";window.scrollTo(0,0);
+  fn(me,...args);
+}
+function later(me,ms,fn){setTimeout(()=>{if(cur===me&&me.alive)fn()},ms)}
+function theme(sec){const s=SEC[sec];document.body.style.background=s?s.bg:"#c4e9ff";
+  document.documentElement.style.setProperty("--dk",s?s.dk:"#4c1d95")}
+function fx(el,n,emoji){
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<n;i++){
+    const s=document.createElement("span");s.className="p";s.textContent=pick(emoji||["⭐","✨","🎉"]);
+    s.style.left=cx+"px";s.style.top=cy+"px";s.style.fontSize=rnd(18,30)+"px";
+    s.style.setProperty("--dx",rnd(-160,160)+"px");s.style.setProperty("--dy",rnd(-170,40)+"px");
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1000);
+  }
+}
+function topbar(title,color,withStars){
+  const b=h(`<div class="bar"><button class="btn yel sm" id="home">🏠 בית</button>
+    <span class="t">${title}</span><span class="sp"></span>${withStars?`<span class="stars" id="stars">⭐ ${Progress.stars}</span>`:""}</div>`);
+  b.querySelector("#home").onclick=()=>{Sound.play("click");show(Home)};
+  return b;
+}
+
+/* ---------- בית ---------- */
+function Home(me){
+  theme(null);document.documentElement.style.setProperty("--col","#7c3aed");
+  app.append(h(`<div class="hero">
+    <span class="deco" style="right:6%;top:10%">⭐</span><span class="deco" style="left:7%;top:14%;animation-delay:.5s">🎈</span>
+    <span class="deco" style="right:12%;bottom:8%;animation-delay:1s">✨</span><span class="deco" style="left:12%;bottom:10%;animation-delay:1.5s">🍬</span>
+    <h1><span>לומדים</span> <span>כפל</span> <span>וחילוק</span></h1>
+    <div class="pill">⭐ הכוכבים שלי: ${Progress.stars}</div></div>`));
+  app.append(h(`<h2 class="c">בחרו סוג משחק:</h2>`));
+  [["mul","✖️","משחקי כפל","5 משחקים, כולל הרפתקה בג'ונגל"],
+   ["div","➗","משחקי חילוק","5 משחקים, כולל חלוקת ממתקים והרפתקת דרקון"],
+   ["mix","🌈","מיקס כפל וחילוק","האתגר הגדול: הכול ביחד"]].forEach(([s,e,n,d])=>{
+    const c=h(`<button class="card" style="--c:${SEC[s].color}"><span class="em">${e}</span><span><b>${n}</b><small>${d}</small></span></button>`);
+    c.onclick=()=>{Sound.play("click");show(Section,s)};app.append(c);
+  });
+}
+
+function Section(me,sec){
+  const s=SEC[sec];theme(sec);document.documentElement.style.setProperty("--col",s.color);
+  app.append(topbar(s.title,s.color,true));
+  app.append(h(`<h2 class="c">בחרו משחק:</h2>`));
+  const g=h(`<div class="grid"></div>`);
+  Object.entries(MODES).filter(([k,m])=>m.sec===sec).forEach(([k,m])=>{
+    const best=Progress.best[k]||0;
+    const c=h(`<button class="card" style="--c:${m.color}"><span class="em">${m.emoji}</span>
+      <span><b>${m.name}</b><small>${m.desc}${best?`   🏆 ${best}`:""}</small></span></button>`);
+    c.onclick=()=>{Sound.play("click");show(HowTo,k)};g.append(c);
+  });
+  app.append(g);
+}
+
+function HowTo(me,key){
+  const m=MODES[key];theme(m.sec);document.documentElement.style.setProperty("--col",m.color);
+  app.append(topbar("איך משחקים?",m.color,true));
+  app.append(h(`<div style="text-align:center;font-size:clamp(22px,6vw,30px);font-weight:800;color:${m.color}">${m.emoji} ${m.name}</div>`));
+  app.append(h(`<div class="panel">${m.howto.map((t,i)=>`<div class="step"><i>${i+1}</i><span>${t}</span></div>`).join("")}</div>`));
+  const row=h(`<div class="end"><button class="btn grn" style="font-size:26px;padding:16px 40px" id="go">מתחילים! 🚀</button>
+    <button class="btn" id="back">⬅ חזרה</button></div>`);
+  row.querySelector("#go").onclick=()=>{Sound.play("click");show(Game,key)};
+  row.querySelector("#back").onclick=()=>{Sound.play("click");show(Section,m.sec)};
+  app.append(row);
+}
+
+/* ---------- המשחק ---------- */
+function Game(me,key){
+  const m=MODES[key];theme(m.sec);document.documentElement.style.setProperty("--col",m.color);
+  let score=0,n=0,solved=0,streak=0,starsRound=0,lives=m.lives,player=START,chaser=0;
+  let active=true,locked=false,qid=0,timeLeft=0,q=null;
+  app.append(topbar(`${m.emoji} ${m.name}`,m.color,true));
+  const info=h(`<div class="info"><span id="lv" style="color:#ef4444;font-size:22px"></span><span id="sc"></span><span id="rd"></span></div>`);
+  app.append(info);
+  const vis=(m.adv||m.share)?h(`<div id="vis"></div>`):null;if(vis)app.append(vis);
+  const card=h(`<div class="qcard"><div class="timer" id="tm"></div><div class="q" id="q"></div><div class="inp" id="inp"></div></div>`);
+  app.append(card);
+  const fb=h(`<div class="fb" id="fb"></div>`);app.append(fb);
+  const endArea=h(`<div class="end"></div>`);app.append(endArea);
+  const qEl=card.querySelector("#q"),inp=card.querySelector("#inp"),tm=card.querySelector("#tm");
+  let entry=null,checkBtn=null,cbtns={};
+
+  function labels(){
+    info.querySelector("#sc").textContent=`🏅 נקודות: ${score}`;
+    if(lives!=null)info.querySelector("#lv").textContent="❤️".repeat(lives)+"🖤".repeat(m.lives-lives);
+    const rd=info.querySelector("#rd");
+    if(m.rounds)rd.textContent=`תרגיל ${Math.min(n,m.rounds)} מתוך ${m.rounds}`;
+    else if(m.total)rd.textContent=`פתרתם נכון: ${solved}`;
+    else if(m.adv)rd.textContent=`עוד ${Math.max(GOAL-player,0)} צעדים ליעד`;
+    const st=document.getElementById("stars");if(st)st.textContent=`⭐ ${Progress.stars}`;
+  }
+  function gen(){
+    const op=m.op==="mix"?pick(["mul","div"]):m.op;
+    q={share:null,ab:null};
+    if(op==="mul"){
+      const a=rnd(m.lo,m.hi),b=rnd(m.lo,m.hi),p=a*b;
+      q.hint=`${a} × ${b} = ${p}`;
+      if(m.kind==="missing"){q.text=`${a} × ? = ${p}`;q.answer=b}
+      else{q.text=`${a} × ${b} = ?`;q.answer=p;q.ab=[a,b]}
+    }else{
+      const d=rnd(2,m.hi),qt=rnd(1,m.hi),dv=d*qt;
+      q.share=[dv,d,qt];
+      q.hint=`${dv} ÷ ${d} = ${qt}   כי   ${d} × ${qt} = ${dv}`;
+      if(m.kind==="missing"){q.text=`${dv} ÷ ? = ${qt}`;q.answer=d}
+      else{q.text=`${dv} ÷ ${d} = ?`;q.answer=qt}
+    }
+  }
+  function build(){
+    inp.innerHTML="";entry=null;
+    if(m.input==="entry"){
+      entry=h(`<input type="text" inputmode="numeric" autocomplete="off" maxlength="4">`);
+      checkBtn=h(`<button class="btn grn">בדיקה ✔</button>`);
+      entry.addEventListener("keydown",e=>{if(e.key==="Enter")checkAnswer()});
+      checkBtn.onclick=checkAnswer;
+      inp.append(entry,checkBtn);
+    }
+  }
+  function showChoices(){
+    inp.innerHTML="";cbtns={};
+    const [a,b]=q.ab||[null,null];
+    choicesFor(q.answer,a,b).forEach((v,i)=>{
+      const bt=h(`<button class="btn opt" style="background:${COLORS[i]}">${v}</button>`);
+      bt.onclick=()=>judge(v);inp.append(bt);cbtns[v]=bt;
+    });
+  }
+  function nextQuestion(){
+    if(!active)return;
+    if(m.rounds&&n>=m.rounds){finish(true);return}
+    n++;gen();locked=false;
+    qEl.textContent=q.text;fb.textContent="";
+    if(m.input==="entry"){build();entry.focus()}else showChoices();
+    if(m.adv)drawTrack();
+    if(m.share)drawShare(false);
+    labels();
+    if(m.qtime){timeLeft=m.qtime;qid++;qTick(qid)}
+  }
+  function qTick(id){
+    if(!active||locked||id!==qid||cur!==me)return;
+    tm.textContent=`⏱ ${timeLeft}`;
+    if(timeLeft<=0){wrong(true);return}
+    timeLeft--;later(me,1000,()=>qTick(id));
+  }
+  function globalTick(){
+    if(!active)return;
+    tm.textContent=`⏱ ${Math.max(timeLeft,0)}`;
+    if(timeLeft<=0){finish(true);return}
+    timeLeft--;later(me,1000,globalTick);
+  }
+  function checkAnswer(){
+    if(locked||!active||!entry)return;
+    const t=entry.value.trim();
+    if(!/^\d+$/.test(t)){fb.style.color="#ef4444";fb.textContent="נא להקליד מספר 🔢";entry.focus();return}
+    judge(parseInt(t,10));
+  }
+  function judge(v){
+    if(locked||!active)return;
+    locked=true;
+    if(v===q.answer)correct(v);else wrong(false,v);
+  }
+  function correct(v){
+    streak++;solved++;
+    const points=10+(m.qtime&&timeLeft>=m.qtime*0.6?5:0);
+    score+=points;starsRound++;Progress.add(1);
+    let msg=`✅ נכון! +${points}   ${pick(PRAISE)}`;
+    if(streak>=3)msg+=`\n🔥 רצף של ${streak} תשובות נכונות!`;
+    fb.style.color="#15803d";fb.textContent=msg;
+    Sound.play("ok");fx(qEl,9);
+    if(cbtns[v])cbtns[v].style.background="#22c55e";
+    if(entry)entry.disabled=true;
+    if(m.share)drawShare(true);
+    if(m.adv){
+      player++;drawTrack();later(me,250,()=>Sound.play("step"));
+      if(player>=GOAL){labels();later(me,1000,()=>finish(true));return}
+    }
+    labels();
+    later(me,m.total?450:m.share?1300:900,nextQuestion);
+  }
+  function wrong(timeout,v){
+    locked=true;streak=0;
+    if(lives!=null)lives--;
+    else if(m.total)timeLeft=Math.max(0,timeLeft-3);
+    else if(m.adv)chaser++;
+    fb.style.color="#ef4444";
+    fb.textContent=`${timeout?"⏰ נגמר הזמן!":"❌ לא נכון."}  התשובה היא ${q.answer}\n${q.hint}`;
+    Sound.play("no");card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+    if(v!=null&&cbtns[v])cbtns[v].style.background="#9ca3af";
+    if(cbtns[q.answer])cbtns[q.answer].style.background="#22c55e";
+    if(entry)entry.disabled=true;
+    if(m.share)drawShare(true);
+    if(m.adv)drawTrack();
+    labels();
+    if(lives!=null&&lives<=0){later(me,1500,()=>finish(false));return}
+    if(m.adv&&chaser>=player){later(me,1500,()=>finish(false));return}
+    later(me,m.total?800:m.share?2200:1800,nextQuestion);
+  }
+  function drawTrack(){
+    const [r,c,g]=m.adv;let s="";
+    for(let i=0;i<TRACK;i++){
+      let ic="";
+      if(i===Math.min(player,GOAL))ic=r;else if(i===Math.min(chaser,GOAL))ic=c;else if(i===GOAL)ic=g;
+      s+=`<div class="slot"><div class="ic">${ic}</div><div class="dot"></div></div>`;
+    }
+    const gap=player-chaser;
+    vis.innerHTML=`<div class="track">${s}</div><div class="dist" style="color:${gap<=2?"#b91c1c":"#1e1b4b"}">המרחק מהרודף: ${gap} צעדים</div>`;
+  }
+  function drawShare(reveal){
+    const [dv,d,qt]=q.share;
+    const candies=Array.from({length:dv},(_,i)=>`<span class="candy" style="background:${COLORS[i%6]}"></span>`).join("");
+    let kids="";
+    for(let k=0;k<d;k++){
+      kids+=`<div class="kid"><div>🧒</div>${reveal
+        ?`<div class="cs">${Array.from({length:qt},(_,j)=>`<span class="candy" style="background:${COLORS[(k+j)%6]}"></span>`).join("")}</div>`
+        :`<div class="q2">?</div>`}</div>`;
+    }
+    vis.innerHTML=`<div class="share"><div class="t">🍬 ${dv} סוכריות מתחלקות שווה בשווה בין ${d} ילדים</div>
+      <div class="candies">${candies}</div><div class="kids">${kids}</div></div>`;
+  }
+  function finish(win){
+    if(!active)return;
+    active=false;locked=true;tm.textContent="";
+    inp.innerHTML="";
+    if(m.adv&&win){Progress.add(3);starsRound+=3}
+    const record=Progress.setBest(key,score);
+    let head,emoji;
+    if(m.total){head=`⏰ נגמר הזמן! פתרתם נכון ${solved} תרגילים`;emoji="🏁"}
+    else if(m.adv){[head,emoji]=win?["🏆 הגעתם ליעד! ניצחתם!","🏆"]:["😱 הרודף תפס אתכם! נסו שוב","😢"]}
+    else{[head,emoji]=win?["🎉 ניצחתם! סיימתם את כל התרגילים","🏆"]:["💔 נגמרו הלבבות. נסו שוב!","😢"]}
+    qEl.textContent=emoji;
+    fb.style.color="#1e1b4b";
+    fb.textContent=`${head}\n🏅 נקודות: ${score}      ⭐ כוכבים שהרווחתם: ${starsRound}`+(record&&score>0?"\n🏆 שיא חדש!":"");
+    labels();
+    Sound.play(win?"win":"lose");
+    if(win)fx(qEl,28,["🎉","⭐","✨","🎊"]);
+    const again=h(`<button class="btn grn">🔄 שחקו שוב</button>`);
+    const back=h(`<button class="btn">⬅ למשחקים</button>`);
+    again.onclick=()=>{Sound.play("click");show(Game,key)};
+    back.onclick=()=>{Sound.play("click");show(Section,m.sec)};
+    endArea.append(again,back);
+  }
+
+  labels();
+  if(m.total){timeLeft=m.total;globalTick()}
+  nextQuestion();
+}
+
+show(Home);
+</script>
+</body>
+</html>
